@@ -29,7 +29,7 @@
     "title": "민호의 하루",
     "scenes": [
       {"image": "assets/art/cat-01.png", "shot": "close", "note": {"text": "민호", "x": 0, "y": 2, "width": 16, "align": "left"}},
-      {"image": "assets/art/cat-02.png", "shot": "full", "note": {"text": "푸데푸데", "x": 2, "y": 6, "width": 30, "align": "left"}},
+      {"image": "assets/art/cat-02.png", "animation": {"type":"breathe","amplitude":0.6,"duration":5400,"delay":900,"origin":"50% 90%"}, "shot": "full", "note": {"text": "푸데푸데", "x": 2, "y": 6, "width": 30, "align": "left"}},
       {"image": "assets/art/cat-03.png", "shot": "full", "line": {"text": "음..", "x": 0, "y": 4, "width": 22, "align": "left"}},
       {"image": "assets/art/cat-04.png", "shot": "full", "note": {"text": "푸데푸데", "x": 2, "y": 8, "width": 36, "align": "left"}},
       {"image": "assets/art/cat-05.png", "shot": "full", "line": {"text": "배가 고픈데..", "x": 2, "y": -20, "width": 60, "align": "left"}},
@@ -51,9 +51,9 @@
       {"image": "assets/art/dog-03.png", "shot": "full", "line": {"text": "오.. 오징어덮빱..!", "x": 0, "y": 3, "width": 46, "align": "left"}},
       {"image": "assets/art/dog-04.png", "shot": "close", "line": {"text": "헤헤 잘자쪄?", "x": 0, "y": 0, "width": 30, "align": "left"}},
       {"image": "assets/art/dog-05.png", "shot": "full", "line": {"text": "놀아!", "x": 0, "y": 4, "width": 20, "align": "left"}},
-      {"image": "assets/art/dog-06.png", "shot": "full", "line": {"text": "산책갈랭?", "x": 34, "y": 6, "width": 40}},
+      {"image": "assets/art/dog-06.png", "animation": {"type":"eager","amplitude":0.8,"duration":1200,"delay":650,"repeat":1,"repeatDelay":3200}, "shot": "full", "line": {"text": "산책갈랭?", "x": 34, "y": 6, "width": 40}},
       {"image": "assets/art/dog-07.png", "shot": "close", "line": {"text": "내가조아? 나도조아!", "x": 52, "y": 74, "width": 46}},
-      {"image": "assets/art/dog-08.png", "shot": "close", "note": {"text": "기절", "x": 80, "y": 2, "width": 20, "align": "right"}}
+      {"image": "assets/art/dog-08.png", "animation": {"type":"breathe","amplitude":0.5,"duration":5000,"delay":900}, "shot": "close", "note": {"text": "기절", "x": 80, "y": 2, "width": 20, "align": "right"}}
     ]
   },
 
@@ -112,7 +112,7 @@
             }
           },
           {
-            "image": "assets/art/together-3.png",
+            "image": "assets/art/together-3.png", "animation": {"type":"eager","amplitude":0.35,"duration":1400,"delay":650,"repeat":0},
             "shot": "close",
             "line": {
               "text": "산책가까?",
@@ -123,7 +123,7 @@
             }
           },
           {
-            "image": "assets/art/together-4.png",
+            "image": "assets/art/together-4.png", "animation": {"type":"react","angle":1.1,"duration":1350,"delay":400,"repeat":0},
             "shot": "close",
             "fill": 0.8,
             "transition": {
@@ -266,7 +266,7 @@
       },
       {
         "id": "ending-2",
-        "image": "assets/art/ending-2.png",
+        "image": "assets/art/ending-2.png", "animation": {"type":"breathe","amplitude":0.65,"duration":5600,"delay":4800,"repeatDelay":700,"origin":"50% 96%"},
         "shot": "full",
         "transition": {
           "type": "fade",

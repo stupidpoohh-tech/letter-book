@@ -104,7 +104,7 @@ export function Layer({ item, step, fw, reduced, instant, hidden, activated, hin
     return { ...rawEnter, from }
   }, [rawEnter, item.role, landscape])
   const variants = useMemo(() => enterVariants(enter, reduced, item.exit, item.exitOrigin), [enter, reduced, item.exit, item.exitOrigin])
-  const loop = useMemo(() => loopMotion(loops, fw || 400, reduced), [loops, fw, reduced])
+  const loop = useMemo(() => loopMotion(loops, fw || 400, reduced || !!instant), [loops, fw, reduced, instant])
   const controls = useAnimationControls()
   const [swapped, setSwapped] = useState(false)
 
