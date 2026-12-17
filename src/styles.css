@@ -1,0 +1,495 @@
+/* ------------------------------------------------------------
+   letter-book — 흰 종이 위의 흑백 손그림을 위한 최소한의 스타일
+   ------------------------------------------------------------ */
+
+:root {
+  --page-bg: #ffffff;
+  --ink: #1d1b19;
+  --ink-soft: rgba(29, 27, 25, 0.55);
+  --rule: rgba(29, 27, 25, 0.1);
+  --paper: #fffdf9;
+  --font-serif: 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', Georgia, serif;
+  --font-hand: 'Nanum Pen Script', 'Gowun Batang', cursive;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  background: var(--page-bg);
+  transition: background-color 0.8s ease;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boot {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---------- 책 ---------- */
+
+.book {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none; /* 스와이프를 직접 처리합니다 */
+  cursor: default;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.scene-pageTurn {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+.scene-body {
+  --pad: 20px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--pad) + var(--safe-t) + 18px) calc(var(--pad) + var(--safe-r)) calc(var(--pad) + var(--safe-b) + 22px)
+    calc(var(--pad) + var(--safe-l));
+}
+
+.frame-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  flex: none;
+}
+
+/* ---------- 레이어 ---------- */
+
+.layer {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.layer-loop,
+.layer-fx {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.layer-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.5s ease;
+}
+
+.layer-img-swap {
+  position: absolute;
+  inset: 0;
+}
+
+.layer-text {
+  white-space: pre-line;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.is-hotspot {
+  cursor: pointer;
+}
+
+.is-hotspot:focus-visible {
+  outline: 1px dashed var(--ink-soft);
+  outline-offset: 6px;
+}
+
+/* ---------- 글 ---------- */
+
+.captions {
+  flex: none;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.captions-below {
+  margin-top: clamp(12px, 2.6vh, 24px);
+}
+
+.captions-above {
+  margin-bottom: clamp(12px, 2.6vh, 24px);
+}
+
+.caption {
+  margin: 0;
+  font-size: clamp(15px, 4.1vw, 19px);
+  line-height: 1.8;
+  letter-spacing: -0.005em;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.caption + .caption {
+  margin-top: 0.4em;
+}
+
+.caption-title {
+  font-size: clamp(26px, 7.4vw, 40px);
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.caption-small {
+  font-size: 13px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.caption-hint {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.scene-foot {
+  flex: none;
+  min-height: 30px;
+  margin-top: clamp(8px, 2vh, 18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-hint {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+}
+
+.scene-hint.is-on {
+  opacity: 0.42;
+}
+
+.restart {
+  padding: 8px 2px 3px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.restart:hover {
+  opacity: 0.85;
+}
+
+/* ---------- 진행 표시 · 음소거 ---------- */
+
+.progress {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 14px);
+  width: 64px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: rgba(29, 27, 25, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  opacity: 0.32;
+  transform-origin: 0 50%;
+}
+
+.mute {
+  position: fixed;
+  top: calc(var(--safe-t) + 8px);
+  right: calc(var(--safe-r) + 8px);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  opacity: 0.3;
+  cursor: pointer;
+  z-index: 30;
+  transition: opacity 0.3s;
+}
+
+.mute:hover,
+.mute:focus-visible {
+  opacity: 0.7;
+}
+
+/* ---------- 편지 ---------- */
+
+.letter-scene {
+  padding: 0;
+}
+
+.letter-captions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--safe-t) + 18px);
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--pad);
+  pointer-events: none;
+}
+
+.letter-captions-below {
+  top: auto;
+  bottom: calc(var(--safe-b) + 34px);
+}
+
+.envelope {
+  position: absolute;
+  cursor: pointer;
+}
+
+.envelope-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.env-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+.env-flap {
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+
+.env-paper {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  top: 7%;
+  height: 86%;
+  background: var(--paper);
+  border: 1px solid rgba(29, 27, 25, 0.14);
+  overflow: hidden;
+}
+
+.env-paper-lines {
+  position: absolute;
+  inset: 14% 8% 0;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 13px, var(--rule) 13px, var(--rule) 14px);
+}
+
+.env-paper-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.letter-sheet,
+.letter-sheet-measure {
+  background: var(--paper);
+  border: 1px solid rgba(29, 27, 25, 0.1);
+  border-radius: 2px;
+}
+
+.letter-sheet {
+  position: absolute;
+  z-index: 10;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 14px 40px -12px rgba(0, 0, 0, 0.12);
+}
+
+.letter-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.letter-sheet.is-reading .letter-scroll {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.letter-measure {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.letter-measure .letter-scroll {
+  position: static;
+}
+
+.letter-text {
+  padding: var(--lh) clamp(22px, 7vw, 40px) calc(var(--lh) * 1.5);
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.letter-text p {
+  margin: 0 0 var(--lh);
+  white-space: pre-line;
+}
+
+.letter-text .letter-greeting {
+  margin-bottom: var(--lh);
+}
+
+.letter-text .letter-closing {
+  margin-bottom: 0;
+}
+
+.letter-text .letter-signature {
+  text-align: right;
+  margin-bottom: 0;
+}
+
+.letter-text .letter-date {
+  text-align: right;
+  opacity: 0.55;
+  margin-bottom: 0;
+}
+
+.letter-image {
+  display: block;
+  width: 100%;
+}
+
+.letter-creases {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.letter-creases i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  margin-top: -1px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0) 100%);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.letter-next {
+  position: absolute;
+  right: calc(var(--safe-r) + 22px);
+  bottom: calc(var(--safe-b) + 18px);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 11;
+}
+
+@media (hover: hover) {
+  .book {
+    cursor: pointer;
+  }
+  .letter-sheet {
+    cursor: auto;
+  }
+}
