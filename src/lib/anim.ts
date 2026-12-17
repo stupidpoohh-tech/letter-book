@@ -4,7 +4,7 @@ import type { Variants, Transition as FmTransition, TargetAndTransition } from '
 import type { Anim, Transition } from '../types.ts'
 
 const ENTER = ['fade', 'slide', 'zoomIn', 'wipe', 'write', 'sequential', 'none']
-const LOOP = ['floating', 'sway', 'zoom', 'nod', 'scribble', 'blink', 'twitch', 'wag', 'tilt', 'breathe']
+const LOOP = ['floating', 'sway', 'zoom', 'nod', 'scribble', 'breathe', 'eager', 'react', 'blink', 'twitch', 'wag', 'tilt']
 export const EASE = [0.22, 0.61, 0.36, 1] as const
 const sec = (ms: number | undefined, d: number) => (ms ?? d) / 1000
 
@@ -98,7 +98,7 @@ export function enterVariants(a: Anim, reduced: boolean, exit = 'fade', exitOrig
 // 레이어 안쪽 상자: 반복되는 미세한 움직임 / 천천히 확대
 // fw = 프레임 너비(px). 흔들림 폭을 화면 크기에 비례시키기 위해 씁니다.
 export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
-  const empty = { initial: undefined as Record<string, number> | undefined, animate: {} as TargetAndTransition, style: {} as Record<string, string> }
+  const empty = { initial: false as const, animate: {} as TargetAndTransition, style: {} as Record<string, string> }
   if (!loops.length || reduced) return empty
   const animate: Record<string, unknown> = {}
   const transition: Record<string, FmTransition> = {}
@@ -107,7 +107,21 @@ export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
   for (const a of loops) {
     const delay = sec(a.delay, 0)
     const px = (pct: number) => (pct / 100) * fw
-    if (a.type === 'floating') {
+    if (a.type === 'breathe') {
+      const amount = Math.min(0.012, Math.max(0, (a.amplitude ?? 0.65) / 100));
+      animate.scaleY = [1, 1 + amount, 1, 1];
+      transition.scaleY = { duration: sec(a.duration, 5200), times: [0, 0.42, 0.86, 1], repeat: a.repeat ?? Infinity, repeatDelay: sec(a.repeatDelay, 600), ease: 'easeInOut', delay };
+      style.transformOrigin = a.origin || '50% 95%';
+    } else if (a.type === 'eager') {
+      const amp = Math.min(5, px(a.amplitude ?? 0.7));
+      animate.y = [0, -amp, 0, -amp * 0.65, 0];
+      transition.y = { duration: sec(a.duration, 1200), times: [0, 0.24, 0.5, 0.72, 1], repeat: a.repeat ?? 0, repeatDelay: sec(a.repeatDelay, 3000), ease: 'easeInOut', delay };
+    } else if (a.type === 'react') {
+      const angle = a.angle ?? 1.1;
+      animate.rotate = [0, -angle, angle * 0.35, 0];
+      transition.rotate = { duration: sec(a.duration, 1300), times: [0, 0.3, 0.65, 1], repeat: a.repeat ?? 0, repeatDelay: sec(a.repeatDelay, 3500), ease: 'easeInOut', delay };
+      style.transformOrigin = a.origin || '50% 85%';
+    } else if (a.type === 'floating') {
       const amp = px(a.amplitude ?? 0.6)
       animate.y = [0, -amp, 0]
       transition.y = { duration: sec(a.duration, 4200), repeat: Infinity, ease: 'easeInOut', delay }
@@ -186,15 +200,6 @@ export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
       animate.rotate = [0, r, r, 0]
       transition.rotate = { duration: sec(a.duration, 2600), times: [0, 0.22, 0.78, 1], repeat: a.repeat ?? 0, repeatDelay: sec(a.repeatDelay, 3000), ease: 'easeInOut', delay }
       style.transformOrigin = a.origin || '50% 100%'
-    } else if (a.type === 'breathe') {
-      // 숨쉬기: 아래쪽을 기준으로 아주 조금 부풀었다 가라앉음 (휴대폰에서도 보이는 정도)
-      const amp = (a.amplitude ?? 1.6) / 100
-      animate.scaleY = [1, 1 + amp, 1]
-      animate.scaleX = [1, 1 + amp * 0.35, 1]
-      const t = { duration: sec(a.duration, 4200), repeat: Infinity, ease: 'easeInOut', delay } as const
-      transition.scaleY = t
-      transition.scaleX = t
-      style.transformOrigin = a.origin || '50% 100%'
     } else if (a.type === 'zoom') {
       initial.scale = typeof a.from === 'number' ? a.from : 1
       animate.scale = a.to ?? 1.12
@@ -202,9 +207,12 @@ export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
       style.transformOrigin = a.origin || '50% 50%'
     }
   }
+  // Explicit starting values allow keyframe loops to run on first mount.
+  for (const [key, frames] of Object.entries(animate)) {
+    if (!(key in initial) && Array.isArray(frames)) initial[key] = frames[0] as number
+  }
   return {
-    // initial 을 false 로 두면 처음 마운트될 때 반복 움직임이 시작되지 않으므로 비워 둡니다.
-    initial: Object.keys(initial).length ? initial : undefined,
+    initial: Object.keys(initial).length ? initial : (false as const),
     animate: { ...animate, transition } as TargetAndTransition,
     style,
   }

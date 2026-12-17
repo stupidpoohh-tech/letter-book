@@ -32,11 +32,12 @@ export function LetterContent({ letter, width }: { letter: LetterConfig; width: 
     const h = s && width ? (width * s.h) / s.w : undefined
     return <img className="letter-image" src={letter.image} alt={letter.alt || '편지'} draggable={false} style={{ height: h }} />
   }
-  const hand = (letter.font || 'hand') === 'hand'
-  const fs = letter.fontSize ?? (hand ? 25 : 16.5)
-  const lh = Math.round(fs * (hand ? 1.55 : 1.95))
+  const font = letter.font || 'hand'
+  const hand = font === 'hand'
+  const fs = letter.fontSize ?? (hand ? 25 : font === 'sans' ? 18 : 16.5)
+  const lh = Math.round(fs * (hand ? 1.55 : font === 'sans' ? 1.8 : 1.95))
   const style: CSSProperties & Record<string, string | number | undefined> = {
-    fontFamily: hand ? 'var(--font-hand)' : 'var(--font-serif)',
+    fontFamily: hand ? 'var(--font-hand)' : font === 'sans' ? 'var(--font-letter)' : 'var(--font-serif)',
     fontSize: fs,
     lineHeight: `${lh}px`,
     color: letter.color || undefined,

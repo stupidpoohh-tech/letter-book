@@ -14,6 +14,7 @@
   /* 대사·상황설명 서체 — 바꿀 때는 이 두 줄만 고치면 됩니다 */
   --font-line: 'Nanum Pen Script', 'Gowun Batang', cursive;
   --font-note: 'Gowun Batang', 'Nanum Myeongjo', serif;
+  --font-letter: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
