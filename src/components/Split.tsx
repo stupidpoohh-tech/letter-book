@@ -67,7 +67,7 @@ function Region({ track, player, meta, reduced, otherDone, locked, merging, towa
         animate={
           m
             ? { opacity: 1, x: `${toward.x}%`, y: `${toward.y}%` }
-            : { opacity: waiting && !note ? 0.45 : 1, x: 0, y: 0 }
+            : { opacity: waiting && !note ? 0.75 : 1, x: 0, y: 0 }
         }
         transition={
           m

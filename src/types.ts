@@ -106,7 +106,7 @@ export interface LetterConfig {
   foldLabel?: string
   image?: string | null
   alt?: string
-  font?: 'hand' | 'serif'
+  font?: 'hand' | 'serif' | 'sans'
   fontSize?: number
   paper?: string
   lined?: boolean

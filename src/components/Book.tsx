@@ -134,9 +134,12 @@ export function Book({ story }: { story: Story }) {
 
   const activateHotspot = useCallback(
     (id: string) => {
+      // Ignore early taps without consuming the hotspot's first activation.
+      if (phase !== 'main' || mainPlayer.isLocked()) return
       const sc = main[mainPlayer.viewRef.current.index]
       const item = sc.layers.find((l) => l.id === id)
-      if (!item) return
+      if (!item || mainPlayer.viewRef.current.step < item.step ||
+        (item.hideAt != null && mainPlayer.viewRef.current.step >= item.hideAt)) return
       if (hotspot.activated === id) return mainNext()
       setHotspot((h) => ({ ...h, activated: id }))
       setShowHint(false)
@@ -146,7 +149,7 @@ export function Book({ story }: { story: Story }) {
         setTimeout(() => mainPlayer.viewRef.current.visit === at && mainPlayer.next(), sc.advance.autoNext)
       }
     },
-    [main, mainPlayer, hotspot, mainNext],
+    [phase, main, mainPlayer, hotspot, mainNext],
   )
 
   const restart = useCallback(() => {
