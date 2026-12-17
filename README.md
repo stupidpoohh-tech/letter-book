@@ -30,7 +30,21 @@ Phase 6  편지 개봉                   봉투가 가운데로 → 덮개 → �
 
 - 큰 하트가 떠오르는 아웃트로는 `"ending": { "outro": { … } }` 로 다시 켤 수 있습니다 (현재 `"outro": false`).
 - 엔딩의 눈 감기: `ending-2-eyes.png`(눈 뜬 부분만 잘라 낸 투명 PNG)를 덮어 두었다가 `exit: "slowFade"` 로 천천히 지웁니다. 장면은 `advance: { "type": "auto", "delay": 2600 }` 로 단계가 저절로 넘어갑니다.
-- 편지 쓰기의 앞발: `writing-paw.png`(앞발·연필 부분, 가장자리를 부드럽게 처리)를 `scribble` 애니메이션(`angle`, `origin`=손목, `repeat`=추가 반복 횟수)으로 움직입니다.
+- 편지 쓰기의 앞발: `writing-paw.png`(앞발·연필 부분, 가장자리를 부드럽게 처리)를 `scribble` 애니메이션(`angle`, `origin`=손목, `burst`=한 번에 끄적이는 횟수, `repeat`=추가 반복 횟수, `repeatDelay`=쉬는 시간)으로 움직입니다. 현재: 1.5초 쓰고 → 1초 멈춤 → 다시 1.5초 쓰고 → 봉투(6.1초).
+
+### 캐릭터의 작은 움직임
+평소에는 깜빡임과 숨쉬기만 있고, 귀·꼬리·고개는 특정 대사에서만 반응합니다.
+
+| 장면 | 움직임 | 조각 그림 |
+| --- | --- | --- |
+| cat-01 · 06 · 08 · 09, dog-01 · 03 · 07, 합류 그림, together 2~4, 편지 쓰기 | 3~4.5초마다 천천히 깜빡임 (일부는 두 번 연달아) | `<그림>-blink.png` (눈 감은 부분만 있는 투명 PNG) |
+| dog-05 "놀아!" | 꼬리 살랑 | `dog-05-base.png`(꼬리 지운 바탕) + `dog-05-tail.png` |
+| dog-06 "산책갈랭?" | 꼬리 살랑 + 고개 갸웃 두 번 | `dog-06-base.png` + `dog-06-tail.png` · `dog-06-head.png` |
+| 고양이 얼굴 "그리구 방금 다녀왔잖아" (2단계) | 귀 한 번 톡 + 눈을 가늘게 | `together-4-base.png` + `together-4-ear.png`, `together-4-squint.png` |
+| 엔딩 두 장 | 숨쉬기 (아래 기준 1.6% 부풀기, 4.2~4.6초) | 장면의 `"animation": {"type":"breathe"}` |
+
+조각 그림은 모두 원본과 같은 크기의 투명 PNG라 `x:0, y:0, width:100` 으로 겹치면 제자리에 맞습니다. 바탕(`-base`)은 조각 자리를 흰색으로 지운 그림이고, 조각 가장자리는 살짝 번지게 해 두어 회전해도 이음새가 거의 보이지 않습니다.
+반응을 특정 단계에 거는 방법: 같은 조각을 두 레이어로 두고, 하나는 `hideAt: 1, exit: "none"`, 다른 하나는 `step: 1` + 움직임(예 `twitch`)으로 바꿔 끼웁니다.
 
 ## 1. 실행하기
 
@@ -384,8 +398,13 @@ scripts/                  ← 임시 그림·소리 생성 스크립트
 | `floating` | 위아래로 미세하게 떠다님 | `amplitude` 0.6(프레임 너비 %), `rotate` 0.6(도), `duration` 4200 |
 | `sway` | 좌우로 살짝 흔들림 | `angle` 1.5, `origin` "50% 100%" |
 | `nod` | **고개를 숙였다가 듦** | `angle` 7(도), `origin`(목 위치, 예 "51.6% 41%"), `duration` 2600, `repeatDelay` 1400 |
-| `scribble` | **연필·앞발의 작은 움직임** | `amplitude` 0.5, `duration` 900 |
+| `scribble` | **연필·앞발의 작은 움직임** | `amplitude` 0.5 또는 `angle`+`origin`, `burst` 1, `duration` 900, `repeat`, `repeatDelay` |
 | `zoom` | 장면을 천천히 확대 | `from` 1, `to` 1.12, `origin`, `duration` 9000 |
+| `blink` | **눈 깜빡임** — 눈 감은 조각을 잠깐 보였다 숨김 | `duration` 240, `repeatDelay` 4200, `delay`, `double`(두 번 연달아) |
+| `twitch` | **귀를 한 번 톡** | `angle` 8, `origin`(귀 뿌리), `duration` 520, `repeat` 0 |
+| `wag` | **꼬리 살랑** — 몇 번 흔들고 잠깐 쉼 | `angle` 9, `burst` 3, `origin`(꼬리 뿌리), `repeatDelay` 900 |
+| `tilt` | **고개 갸웃** 했다가 돌아옴 | `angle` 4, `origin`(목), `duration` 2600, `repeat` 0 |
+| `breathe` | **숨쉬기** — 아래쪽 기준으로 살짝 부풀었다 가라앉음 | `amplitude` 1.6(%), `duration` 4200 |
 
 기기에서 "동작 줄이기"를 켠 독자에게는 모든 움직임이 짧은 페이드로 바뀝니다.
 

@@ -13,6 +13,8 @@ export interface Anim {
   origin?: string
   repeatDelay?: number
   repeat?: number
+  burst?: number
+  double?: boolean
 }
 
 export interface SoundRef {

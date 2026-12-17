@@ -47,6 +47,7 @@ const ANIM_ALIASES: Record<string, string> = {
   write: 'write', type: 'write', typewriter: 'write',
   nod: 'nod', bow: 'nod',
   scribble: 'scribble',
+  blink: 'blink', twitch: 'twitch', wag: 'wag', tilt: 'tilt', breathe: 'breathe', breath: 'breathe',
   sequential: 'sequential', sequentialreveal: 'sequential', reveal: 'sequential',
   none: 'none',
 }
@@ -244,6 +245,8 @@ function normMerge(m: Raw, meta: Meta): Scene {
       ],
     })
   }
+  // 합류 그림 위에 얹는 조각(깜빡임 등)
+  for (const l of m.layers || []) layers.push(l)
   const hearts = m.hearts || {}
   const interval = hearts.interval ?? 380
   const heartStart = meetStart + meet + (hearts.delay ?? 200)

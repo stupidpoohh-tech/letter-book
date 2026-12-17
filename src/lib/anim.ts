@@ -4,7 +4,7 @@ import type { Variants, Transition as FmTransition, TargetAndTransition } from '
 import type { Anim, Transition } from '../types.ts'
 
 const ENTER = ['fade', 'slide', 'zoomIn', 'wipe', 'write', 'sequential', 'none']
-const LOOP = ['floating', 'sway', 'zoom', 'nod', 'scribble']
+const LOOP = ['floating', 'sway', 'zoom', 'nod', 'scribble', 'blink', 'twitch', 'wag', 'tilt', 'breathe']
 export const EASE = [0.22, 0.61, 0.36, 1] as const
 const sec = (ms: number | undefined, d: number) => (ms ?? d) / 1000
 
@@ -98,7 +98,7 @@ export function enterVariants(a: Anim, reduced: boolean, exit = 'fade', exitOrig
 // 레이어 안쪽 상자: 반복되는 미세한 움직임 / 천천히 확대
 // fw = 프레임 너비(px). 흔들림 폭을 화면 크기에 비례시키기 위해 씁니다.
 export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
-  const empty = { initial: false as const, animate: {} as TargetAndTransition, style: {} as Record<string, string> }
+  const empty = { initial: undefined as Record<string, number> | undefined, animate: {} as TargetAndTransition, style: {} as Record<string, string> }
   if (!loops.length || reduced) return empty
   const animate: Record<string, unknown> = {}
   const transition: Record<string, FmTransition> = {}
@@ -139,9 +139,12 @@ export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
       // repeat 로 횟수를 정하면 그만큼 움직이고 멈춥니다.
       const repeat = a.repeat ?? Infinity
       const rd = sec(a.repeatDelay, 0)
+      // burst: 한 번 움직일 때 끄적이는 횟수
+      const burst = Math.max(1, a.burst ?? 1)
       if (a.angle) {
         const r = a.angle
-        animate.rotate = [0, -r, r * 0.5, -r * 0.8, r * 0.3, 0]
+        const one = [-r, r * 0.5, -r * 0.8, r * 0.3]
+        animate.rotate = [0, ...Array.from({ length: burst }, () => one).flat(), 0]
         transition.rotate = { duration: sec(a.duration, 900), repeat, repeatDelay: rd, ease: 'easeInOut', delay }
         style.transformOrigin = a.origin || '10% 50%'
       } else {
@@ -151,6 +154,47 @@ export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
         transition.x = { duration: sec(a.duration, 900), repeat, repeatDelay: rd, ease: 'easeInOut', delay }
         transition.y = { duration: sec(a.duration, 900), repeat, repeatDelay: rd, ease: 'easeInOut', delay }
       }
+    } else if (a.type === 'blink') {
+      // 눈 감은 조각 그림을 아주 잠깐 보였다 숨겨 깜빡임을 만듭니다. double 이면 두 번 연달아.
+      const once = [0, 1, 1, 0]
+      animate.opacity = a.double ? [...once, 0, 1, 1, 0] : once
+      initial.opacity = 0
+      transition.opacity = {
+        duration: sec(a.duration, a.double ? 520 : 240),
+        times: a.double ? [0, 0.1, 0.32, 0.42, 0.58, 0.68, 0.9, 1] : [0, 0.22, 0.62, 1],
+        repeat: a.repeat ?? Infinity,
+        repeatDelay: sec(a.repeatDelay, 4200),
+        ease: 'linear',
+        delay,
+      }
+    } else if (a.type === 'twitch') {
+      // 귀를 한 번 톡 움직임
+      const r = a.angle ?? 8
+      animate.rotate = [0, r, -r * 0.35, r * 0.5, 0]
+      transition.rotate = { duration: sec(a.duration, 520), times: [0, 0.2, 0.5, 0.75, 1], repeat: a.repeat ?? 0, repeatDelay: sec(a.repeatDelay, 3000), ease: 'easeInOut', delay }
+      style.transformOrigin = a.origin || '50% 100%'
+    } else if (a.type === 'wag') {
+      // 꼬리 흔들기: 몇 번 살랑이고 잠깐 쉼
+      const r = a.angle ?? 9
+      const n = Math.max(1, a.burst ?? 3)
+      animate.rotate = [0, ...Array.from({ length: n }, () => [r, -r * 0.55]).flat(), 0]
+      transition.rotate = { duration: sec(a.duration, 300 * n + 150), repeat: a.repeat ?? Infinity, repeatDelay: sec(a.repeatDelay, 900), ease: 'easeInOut', delay }
+      style.transformOrigin = a.origin || '0% 100%'
+    } else if (a.type === 'tilt') {
+      // 고개를 살짝 갸웃했다가 돌아옴
+      const r = a.angle ?? 4
+      animate.rotate = [0, r, r, 0]
+      transition.rotate = { duration: sec(a.duration, 2600), times: [0, 0.22, 0.78, 1], repeat: a.repeat ?? 0, repeatDelay: sec(a.repeatDelay, 3000), ease: 'easeInOut', delay }
+      style.transformOrigin = a.origin || '50% 100%'
+    } else if (a.type === 'breathe') {
+      // 숨쉬기: 아래쪽을 기준으로 아주 조금 부풀었다 가라앉음 (휴대폰에서도 보이는 정도)
+      const amp = (a.amplitude ?? 1.6) / 100
+      animate.scaleY = [1, 1 + amp, 1]
+      animate.scaleX = [1, 1 + amp * 0.35, 1]
+      const t = { duration: sec(a.duration, 4200), repeat: Infinity, ease: 'easeInOut', delay } as const
+      transition.scaleY = t
+      transition.scaleX = t
+      style.transformOrigin = a.origin || '50% 100%'
     } else if (a.type === 'zoom') {
       initial.scale = typeof a.from === 'number' ? a.from : 1
       animate.scale = a.to ?? 1.12
@@ -159,7 +203,8 @@ export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
     }
   }
   return {
-    initial: Object.keys(initial).length ? initial : (false as const),
+    // initial 을 false 로 두면 처음 마운트될 때 반복 움직임이 시작되지 않으므로 비워 둡니다.
+    initial: Object.keys(initial).length ? initial : undefined,
     animate: { ...animate, transition } as TargetAndTransition,
     style,
   }
