@@ -125,12 +125,31 @@
           {
             "image": "assets/art/together-4.png",
             "shot": "close",
-            "line": {
-              "text": "난 고양인데?\n그리구 방금 다녀왔잖아 자기야..",
-              "x": 20,
-              "y": -4,
-              "width": 60
-            }
+            "fill": 0.8,
+            "transition": {
+              "type": "fade",
+              "duration": 160
+            },
+            "text": [
+              {
+                "content": "난 고양인데?",
+                "style": "line",
+                "slot": "a",
+                "hideAt": 1,
+                "x": 0,
+                "y": -13,
+                "width": 100
+              },
+              {
+                "content": "그리구 방금 다녀왔잖아\n자기야..",
+                "style": "line",
+                "slot": "a",
+                "step": 1,
+                "x": 0,
+                "y": -19,
+                "width": 100
+              }
+            ]
           }
         ]
       }
@@ -146,17 +165,39 @@
     },
     "layers": [
       {
+        "id": "paw",
+        "src": "assets/art/writing-paw.png",
+        "x": 16.04,
+        "y": 60.96,
+        "width": 28.96,
+        "z": 5,
+        "animation": [
+          {
+            "type": "scribble",
+            "angle": 2.2,
+            "origin": "8% 52%",
+            "duration": 650,
+            "repeat": 2,
+            "repeatDelay": 120,
+            "delay": 1500
+          }
+        ]
+      },
+      {
         "id": "envelope",
         "envelope": true,
         "x": 53,
         "y": 83,
         "width": 22,
         "z": 30,
+        "tap": {
+          "effect": "wiggle"
+        },
         "animation": {
           "type": "zoomIn",
           "from": 0.85,
           "duration": 900,
-          "delay": 2600
+          "delay": 3900
         }
       }
     ],
@@ -166,7 +207,18 @@
       "x": 0,
       "y": 4,
       "width": 18,
-      "align": "left"
+      "align": "left",
+      "animation": {
+        "type": "fade",
+        "delay": 1500,
+        "duration": 500
+      }
+    },
+    "lock": 4300,
+    "advance": {
+      "type": "hotspot",
+      "target": "envelope",
+      "autoNext": 0
     }
   },
 
@@ -185,7 +237,7 @@
     "letter": {
       "image": null,
       "font": "hand",
-      "fontSize": 25,
+      "fontSize": 22,
       "paper": "#ffffff",
       "lined": true,
       "maxWidth": 560,
@@ -197,7 +249,8 @@
       ],
       "closing": null,
       "signature": null,
-      "date": null
+      "date": null,
+      "foldLabel": "편지 접기"
     }
   },
   "ending": {
@@ -217,14 +270,50 @@
         "shot": "full",
         "transition": {
           "type": "fade",
-          "duration": 1200
-        }
+          "duration": 1400
+        },
+        "advance": {
+          "type": "auto",
+          "delay": 2600
+        },
+        "layers": [
+          {
+            "id": "eyes-open",
+            "src": "assets/art/ending-2-eyes.png",
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "z": 2,
+            "hideAt": 1,
+            "exit": "slowFade",
+            "animation": "none"
+          },
+          {
+            "id": "heart",
+            "src": "assets/art/heart-small.svg",
+            "x": 48,
+            "y": 31,
+            "width": 5,
+            "z": 3,
+            "step": 2,
+            "animation": [
+              {
+                "type": "zoomIn",
+                "from": 0.5,
+                "duration": 900
+              },
+              {
+                "type": "floating",
+                "amplitude": 0.25,
+                "rotate": 0,
+                "duration": 4200
+              }
+            ]
+          }
+        ]
       }
     ],
-    "outro": {
-      "hearts": 16,
-      "message": null,
-      "bigHeartDelay": 1800
-    }
+    "outro": false,
+    "restartDelay": 6500
   }
 }

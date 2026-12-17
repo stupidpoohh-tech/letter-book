@@ -12,6 +12,7 @@ export interface Anim {
   angle?: number
   origin?: string
   repeatDelay?: number
+  repeat?: number
 }
 
 export interface SoundRef {
@@ -102,6 +103,7 @@ export interface Panels {
 }
 
 export interface LetterConfig {
+  foldLabel?: string
   image?: string | null
   alt?: string
   font?: 'hand' | 'serif'
@@ -159,6 +161,7 @@ export interface Scene {
   letter?: LetterConfig | null
   intro?: LetterIntro | null
   restart?: string | null
+  restartDelay?: number
   fill?: number // 화면에서 그림이 차지하는 비율(0~1). 전신샷은 작게, 클로즈업은 1
   outro?: OutroConfig | null
   hint?: string
@@ -170,6 +173,7 @@ export interface Track {
   title: string
   background: string
   doneText: string
+  waitText: string
   scenes: Scene[]
 }
 

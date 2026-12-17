@@ -216,6 +216,7 @@ function normTrack(raw: Raw, key: 'cat' | 'dog', meta: Meta): Track {
     title: t.title || (key === 'cat' ? '고양이의 하루' : '개의 하루'),
     background,
     doneText: t.doneText ?? '',
+    waitText: t.waitText ?? '기다리는 중…',
     scenes,
   }
 }
@@ -374,6 +375,14 @@ export function normalizeStory(raw: Raw): Story {
   if (raw.ending) {
     const e = raw.ending
     ;(e.scenes || []).forEach((s: Raw, i: number) => main.push(normScene(s, i, meta, { envelope, prefix: 'ending' })))
+    // 아웃트로를 끄면(outro: false) 마지막 엔딩 장면에 '처음부터 다시 읽기' 를 조용히 띄웁니다.
+    const endings = main.filter((s) => s.id.startsWith('ending') || (e.scenes || []).some((r: Raw) => r.id === s.id))
+    const lastEnding = endings[endings.length - 1]
+    if (e.outro === false && lastEnding) {
+      lastEnding.restart = e.restart === undefined ? meta.restartLabel : e.restart
+      lastEnding.restartDelay = e.restartDelay ?? 7000
+      if (lastEnding.advance.type === 'tap') lastEnding.advance = { type: 'none' }
+    }
     if (e.outro !== false) {
       const o = e.outro || {}
       const outro = normScene({ id: 'outro', transition: { type: 'fade', duration: 1200 }, ...o, type: 'outro' }, 0, meta, { envelope, prefix: 'outro' })

@@ -72,6 +72,20 @@ interface Props {
 
 export function LetterScene({ scene, meta, phase, onPhase, reduced, introScene, sounds, play }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [atEnd, setAtEnd] = useState(false)
+  useEffect(() => {
+    if (phase !== 'reading') return setAtEnd(false)
+    const t = setTimeout(() => {
+      const el = scrollRef.current
+      if (el && el.scrollTop + el.clientHeight >= el.scrollHeight - 24) setAtEnd(true)
+    }, 300)
+    return () => clearTimeout(t)
+  }, [phase])
+  const checkEnd = () => {
+    const el = scrollRef.current
+    if (el && el.scrollTop + el.clientHeight >= el.scrollHeight - 24) setAtEnd(true)
+  }
   const paperRef = useRef<HTMLDivElement>(null)
   const measureRef = useRef<HTMLDivElement>(null)
   const size = useSize(rootRef)
@@ -259,7 +273,7 @@ export function LetterScene({ scene, meta, phase, onPhase, reduced, introScene, 
             else onPhase('reading')
           }}
         >
-          <div className="letter-scroll">
+          <div className="letter-scroll" ref={scrollRef} onScroll={checkEnd}>
             <LetterContent letter={letter} width={targetW} />
           </div>
           <motion.div className="letter-creases" initial={false} animate={{ opacity: phase === 'reading' || stage === 'open' ? 0 : 1 }} transition={{ duration: 1.1 * k, ease: 'easeIn' }}>
@@ -271,8 +285,18 @@ export function LetterScene({ scene, meta, phase, onPhase, reduced, introScene, 
 
       {phase === 'reading' &&
         (scene.advance.type !== 'none' ? (
-          <motion.button type="button" className="letter-next" data-action="next" aria-label="다음" initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ delay: 1.2, duration: 1 }}>
-            ›
+          // 편지 끝까지 읽으면 "편지 접기" 가 나타납니다. 이 버튼으로만 다음 장면으로 갑니다.
+          <motion.button
+            type="button"
+            className="restart letter-restart letter-fold"
+            data-action="next"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: atEnd ? 0.6 : 0 }}
+            transition={{ delay: atEnd ? 0.6 : 0, duration: 1 }}
+            style={{ pointerEvents: atEnd ? 'auto' : 'none' }}
+            tabIndex={atEnd ? 0 : -1}
+          >
+            {letter.foldLabel ?? '편지 접기'}
           </motion.button>
         ) : (
           scene.restart && (

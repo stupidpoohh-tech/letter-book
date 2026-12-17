@@ -29,6 +29,8 @@ export function enterVariants(a: Anim, reduced: boolean, exit = 'fade', exitOrig
         }
       : exit === 'none'
         ? { opacity: 0, transition: { duration: 0 } }
+        : exit === 'slowFade' // 천천히 사라짐 (예: 눈을 감는 장면)
+          ? { opacity: 0, transition: { duration: reduced ? 0.25 : 1.8, ease: [0.4, 0, 0.2, 1] } }
         : { opacity: 0, transition: { duration: reduced ? 0.25 : 0.7, ease: 'easeInOut' } }
 
   if (reduced && a.type !== 'none') {
@@ -133,12 +135,22 @@ export function loopMotion(loops: Anim[], fw: number, reduced: boolean) {
       }
       style.transformOrigin = a.origin || '50% 60%'
     } else if (a.type === 'scribble') {
-      // 연필 끝의 작은 움직임
-      const amp = px(a.amplitude ?? 0.5)
-      animate.x = [0, amp, -amp * 0.4, amp * 0.8, 0]
-      animate.y = [0, -amp * 0.3, amp * 0.2, -amp * 0.2, 0]
-      transition.x = { duration: sec(a.duration, 900), repeat: Infinity, ease: 'easeInOut', delay }
-      transition.y = { duration: sec(a.duration, 900), repeat: Infinity, ease: 'easeInOut', delay }
+      // 연필 끝의 작은 움직임. angle 을 주면 origin(손목)을 축으로 살짝 흔듭니다.
+      // repeat 로 횟수를 정하면 그만큼 움직이고 멈춥니다.
+      const repeat = a.repeat ?? Infinity
+      const rd = sec(a.repeatDelay, 0)
+      if (a.angle) {
+        const r = a.angle
+        animate.rotate = [0, -r, r * 0.5, -r * 0.8, r * 0.3, 0]
+        transition.rotate = { duration: sec(a.duration, 900), repeat, repeatDelay: rd, ease: 'easeInOut', delay }
+        style.transformOrigin = a.origin || '10% 50%'
+      } else {
+        const amp = px(a.amplitude ?? 0.5)
+        animate.x = [0, amp, -amp * 0.4, amp * 0.8, 0]
+        animate.y = [0, -amp * 0.3, amp * 0.2, -amp * 0.2, 0]
+        transition.x = { duration: sec(a.duration, 900), repeat, repeatDelay: rd, ease: 'easeInOut', delay }
+        transition.y = { duration: sec(a.duration, 900), repeat, repeatDelay: rd, ease: 'easeInOut', delay }
+      }
     } else if (a.type === 'zoom') {
       initial.scale = typeof a.from === 'number' ? a.from : 1
       animate.scale = a.to ?? 1.12

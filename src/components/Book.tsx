@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { sceneSounds } from '../lib/story.ts'
 import { sound } from '../lib/sound.ts'
@@ -99,7 +100,7 @@ export function Book({ story }: { story: Story }) {
 
   // interactive: 기다리는 동안 대상이 가끔 살짝 움직여 힌트를 줍니다.
   useEffect(() => {
-    if (phase !== 'main' || scene?.type !== 'interactive' || hotspot.activated) return
+    if (phase !== 'main' || scene?.advance.type !== 'hotspot' || hotspot.activated) return
     const t = setInterval(() => setHotspot((h) => ({ ...h, hintTick: h.hintTick + 1 })), 4200)
     return () => clearInterval(t)
   }, [phase, scene, hotspot.activated])
@@ -111,7 +112,8 @@ export function Book({ story }: { story: Story }) {
     const sc = main[v.index]
     if (sc.type === 'letter') {
       if (letterPhase === 'closed') return setLetterPhase('opening')
-      if (letterPhase !== 'reading') return
+      // 읽는 중에는 화면을 눌러도 넘어가지 않습니다. "편지 접기" 버튼으로만 다음으로.
+      return
     }
     if (sc.advance.type === 'hotspot' && hotspot.activated !== sc.advance.target && v.step >= sc.maxStep) {
       setHotspot((h) => ({ ...h, hintTick: h.hintTick + 1 }))
@@ -161,7 +163,11 @@ export function Book({ story }: { story: Story }) {
   const onAction = (action: string, arg?: string) => {
     if (action === 'mute') sound.toggle()
     else if (action === 'restart') restart()
-    else if (action === 'next') mainNext()
+    else if (action === 'next') {
+      const sc = main[mainPlayer.viewRef.current.index]
+      if (sc?.type === 'letter' && letterPhase === 'reading') mainPlayer.next()
+      else mainNext()
+    }
     else if (action === 'hotspot' && arg) activateHotspot(arg)
   }
 
@@ -258,9 +264,22 @@ export function Book({ story }: { story: Story }) {
                     reduced={reduced}
                     hotspot={hotspot}
                     foot={
-                      sc.type === 'interactive' && sc.advance.hint ? (
+                      sc.advance.type === 'hotspot' && sc.advance.hint ? (
                         <div className="scene-foot">
                           <p className={`scene-hint${showHint ? ' is-on' : ''}`}>{sc.advance.hint}</p>
+                        </div>
+                      ) : sc.restart ? (
+                        <div className="scene-foot">
+                          <motion.button
+                            type="button"
+                            className="restart"
+                            data-action="restart"
+                            initial={reduced ? false : { opacity: 0 }}
+                            animate={{ opacity: 0.5 }}
+                            transition={{ delay: (sc.restartDelay ?? 6000) / 1000, duration: 1.6 }}
+                          >
+                            {sc.restart}
+                          </motion.button>
                         </div>
                       ) : null
                     }

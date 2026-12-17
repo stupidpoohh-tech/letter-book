@@ -7,7 +7,7 @@
   --page-bg: #ffffff;
   --ink: #1d1b19;
   --ink-soft: rgba(29, 27, 25, 0.55);
-  --rule: rgba(29, 27, 25, 0.1);
+  --rule: rgba(29, 27, 25, 0.06);
   --paper: #ffffff;
   --font-serif: 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', Georgia, serif;
   --font-hand: 'Nanum Pen Script', 'Gowun Batang', cursive;
@@ -411,7 +411,7 @@ button {
 .letter-sheet,
 .letter-sheet-measure {
   background: var(--paper);
-  border: 1px solid rgba(29, 27, 25, 0.35);
+  border: 1px solid rgba(29, 27, 25, 0.18);
 }
 
 .letter-sheet {
@@ -748,4 +748,35 @@ button {
 
 .outro-restart {
   text-shadow: 0 0 3px var(--page-bg), 0 0 8px var(--page-bg);
+}
+
+/* ---------- 분할 화면: 기다림 · 합류 ---------- */
+
+.region-stage,
+.region-chrome {
+  position: absolute;
+  inset: 0;
+}
+
+.region-chrome {
+  pointer-events: none;
+}
+
+.divider-eraser {
+  position: absolute;
+  display: block;
+}
+
+.split.is-row .divider-eraser {
+  left: -6px;
+  width: 12px;
+  top: 0;
+  bottom: 0;
+}
+
+.split.is-column .divider-eraser {
+  top: -6px;
+  height: 12px;
+  left: 0;
+  right: 0;
 }

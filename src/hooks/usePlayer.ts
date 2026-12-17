@@ -23,6 +23,10 @@ export function usePlayer(scenes: Scene[], opts: { preloadAhead: number; sounds:
   const viewRef = useRef(view)
   viewRef.current = view
   const lockUntil = useRef(0)
+  // 마지막 컷에서 한 번 더 눌러야 '다 읽음'이 됩니다 (마지막 컷을 읽을 시간을 보장)
+  const [finished, setFinished] = useState(false)
+  const finishedRef = useRef(false)
+  finishedRef.current = finished
   const pending = useRef<number | null>(null)
   const scene = scenes[view.index]
   const last = scenes.length - 1
@@ -90,13 +94,17 @@ export function usePlayer(scenes: Scene[], opts: { preloadAhead: number; sounds:
       items.filter((i) => i.step === step && i.sound).forEach((i) => sound.play(i.sound))
       return 'step'
     }
-    if (v.index >= last) return 'end'
+    if (v.index >= last) {
+      setFinished(true)
+      return 'end'
+    }
     goTo(v.index + 1, 1)
     return 'scene'
   }, [scenes, last, goTo])
 
   const prev = useCallback((): StepResult => {
     if (performance.now() < lockUntil.current) return 'locked'
+    if (finishedRef.current) return 'end' // 다 읽은 쪽은 마지막 컷에 머뭅니다
     const v = viewRef.current
     if (v.step > 0) {
       setView((s) => ({ ...s, step: s.step - 1 }))
@@ -119,10 +127,12 @@ export function usePlayer(scenes: Scene[], opts: { preloadAhead: number; sounds:
   const reset = useCallback(() => {
     lockUntil.current = 0
     pending.current = null
+    setFinished(false)
     setView((v) => ({ index: 0, step: 0, dir: 1, visit: v.visit + 1, transition: { type: 'none', duration: 0 } }))
   }, [])
 
-  const done = !!scene && view.index === last && view.step >= scene.maxStep
+  const atLast = !!scene && view.index === last && view.step >= scene.maxStep
+  const done = atLast && finished
 
   return { view, scene, ready, next, prev, goTo, reset, done, isLocked, lock, viewRef, total: scenes.length }
 }
