@@ -11,7 +11,7 @@ type Raw = any
 export const DEFAULT_META: Meta = {
   title: '',
   lang: 'ko',
-  background: '#fbf8f1',
+  background: '#ffffff',
   transition: { type: 'fade', duration: 700 },
   preloadAhead: 3,
   padding: 20,

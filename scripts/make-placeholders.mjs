@@ -148,7 +148,7 @@ function label(w, h, name) {
 }
 
 function svg(name, w, h, body, { paper = true, tag = true } = {}) {
-  const bg = paper ? `<rect width="${w}" height="${h}" fill="#fbf8f1"/>` : ''
+  const bg = paper ? `<rect width="${w}" height="${h}" fill="#ffffff"/>` : ''
   const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${bg}${body}${tag ? label(w, h, name) : ''}</svg>\n`
   writeFileSync(join(OUT, `${name}.svg`), out)
   return name
@@ -353,7 +353,7 @@ dogCuts.forEach(([n, f], i) => {
     files.push(svg(`writing-paw-${k + 1}`, w, h, g, { paper: false, tag: false }))
   })
   seed = 1020
-  files.push(svg('writing-paper', w, h, `<path d="M420 760 L800 760 L830 818 L400 818 Z" fill="#fffdf8"/>` + poly([[420, 760], [800, 760], [830, 818], [400, 818]], true, { w: 2.4 }), { paper: false, tag: false }))
+  files.push(svg('writing-paper', w, h, `<path d="M420 760 L800 760 L830 818 L400 818 Z" fill="#ffffff"/>` + poly([[420, 760], [800, 760], [830, 818], [400, 818]], true, { w: 2.4 }), { paper: false, tag: false }))
   seed = 1022
   let txt = ''
   for (let r = 0; r < 3; r++) {
@@ -364,24 +364,24 @@ dogCuts.forEach(([n, f], i) => {
   }
   files.push(svg('writing-text', w, h, txt, { paper: false, tag: false }))
   seed = 1024
-  files.push(svg('writing-folded', w, h, `<path d="M520 780 L700 780 L712 818 L508 818 Z" fill="#fffdf8"/>` + poly([[520, 780], [700, 780], [712, 818], [508, 818]], true, { w: 2.4 }) + line(514, 799, 706, 799, { w: 1.4, double: false }), { paper: false, tag: false }))
+  files.push(svg('writing-folded', w, h, `<path d="M520 780 L700 780 L712 818 L508 818 Z" fill="#ffffff"/>` + poly([[520, 780], [700, 780], [712, 818], [508, 818]], true, { w: 2.4 }) + line(514, 799, 706, 799, { w: 1.4, double: false }), { paper: false, tag: false }))
 }
 
 // 편지봉투 (각 레이어 1000×640, 같은 크기로 겹쳐 씁니다)
 {
   const w = 1000, h = 640
   seed = 101
-  let back = `<rect x="40" y="40" width="920" height="560" fill="#f6f1e6"/>` + poly([[40, 40], [960, 40], [960, 600], [40, 600]], true, { w: 3.2 })
+  let back = `<rect x="40" y="40" width="920" height="560" fill="#ffffff"/>` + poly([[40, 40], [960, 40], [960, 600], [40, 600]], true, { w: 3.2 })
   back += hatch(50, 50, 900, 200, 16, { color: '#8d8780' })
   files.push(svg('envelope-back', w, h, back, { paper: false, tag: false }))
   seed = 103
-  let front = `<path d="M40 600 L40 240 L500 430 L960 240 L960 600 Z" fill="#fbf8f1"/>`
+  let front = `<path d="M40 600 L40 240 L500 430 L960 240 L960 600 Z" fill="#ffffff"/>`
   front += poly([[40, 240], [500, 430], [960, 240]], false, { w: 2.8 })
   front += poly([[40, 240], [40, 600], [960, 600], [960, 240]], false, { w: 3.2 })
   front += `<text x="500" y="540" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#1d1b19" opacity="0.8">To. 민호</text>`
   files.push(svg('envelope-front', w, h, front, { paper: false, tag: false }))
   seed = 107
-  let flap = `<path d="M40 40 L500 380 L960 40 Z" fill="#fbf8f1"/>` + poly([[40, 40], [500, 380], [960, 40]], false, { w: 3 })
+  let flap = `<path d="M40 40 L500 380 L960 40 Z" fill="#ffffff"/>` + poly([[40, 40], [500, 380], [960, 40]], false, { w: 3 })
   flap += heart(500, 320, 30)
   files.push(svg('envelope-flap', w, h, flap, { paper: false, tag: false }))
 }

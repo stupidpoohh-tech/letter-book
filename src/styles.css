@@ -1,14 +1,14 @@
 /* ------------------------------------------------------------
-   letter-book — 따뜻한 아이보리 종이 위의 흑백 손그림을 위한 최소한의 스타일
+   letter-book — 흰 바탕 위의 흑백 손그림을 위한 최소한의 스타일
    (박스·그림자·둥근 카드·그라데이션 없이, 그림이 주인공이 되도록)
    ------------------------------------------------------------ */
 
 :root {
-  --page-bg: #fbf8f1;
+  --page-bg: #ffffff;
   --ink: #1d1b19;
   --ink-soft: rgba(29, 27, 25, 0.55);
   --rule: rgba(29, 27, 25, 0.1);
-  --paper: #fffdf8;
+  --paper: #ffffff;
   --font-serif: 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', Georgia, serif;
   --font-hand: 'Nanum Pen Script', 'Gowun Batang', cursive;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;

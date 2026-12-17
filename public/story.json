@@ -2,7 +2,7 @@
   "meta": {
     "title": "민호에게",
     "lang": "ko",
-    "background": "#fbf8f1",
+    "background": "#ffffff",
     "transition": { "type": "fade", "duration": 700 },
     "preloadAhead": 3,
     "padding": 20,
@@ -160,7 +160,7 @@
       "image": null,
       "font": "hand",
       "fontSize": 25,
-      "paper": "#fffdf8",
+      "paper": "#ffffff",
       "lined": true,
       "maxWidth": 560,
       "greeting": "민호에게,",
