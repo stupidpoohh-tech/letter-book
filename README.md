@@ -129,14 +129,17 @@ scripts/                  ← 임시 그림·소리 생성 스크립트
   "doneText": "민호의 하루 끝 · 다른 쪽 이야기도 넘겨보세요",
   "background": "#ffffff",
   "scenes": [
-    "assets/art/cat-01.png",
-    { "image": "assets/art/cat-02.png", "transition": "slide" },
-    { "image": "assets/art/cat-03.png", "text": "밥을 먹었다." }
+    { "image": "assets/art/cat-01.png", "note": "민호" },
+    { "image": "assets/art/cat-02.png", "note": "푸데푸데", "transition": "slide" },
+    { "image": "assets/art/cat-03.png", "line": "음.." }
   ]
 }
 ```
 
 - `scenes` 에는 **이미지 경로만** 적어도 되고, 연출이 필요한 컷만 객체로 적으면 됩니다 (장면 항목은 8장 참고).
+- 그림과 글은 따로 저장됩니다. 그림은 `public/assets/art/` 의 PNG, 글은 `story.json` 의 텍스트입니다. 글만 고칠 때는 그림을 건드릴 필요가 없습니다.
+- `"line"` = 대사(손글씨체, 크게), `"note"` = 상황설명(작은 명조, 흐리게). 괄호는 적지 않습니다. 줄바꿈은 `\n`.
+- 서체는 `src/styles.css` 맨 위 `--font-line`, `--font-note` 두 줄에서 바꿉니다. 크기·색은 같은 파일의 `.caption-line`, `.caption-note`.
 - 고양이와 개의 **컷 수가 달라도** 됩니다 (현재 12컷 / 8컷).
 - 한 영역을 누르면 그쪽만 넘어가고, 가로로 밀면 그쪽만 앞뒤로 이동합니다.
 - 다 읽은 영역은 마지막 컷에 머물고, 더 눌러도 처음으로 돌아가거나 다음 단계로 넘어가지 않습니다. 다른 쪽이 아직이면 `doneText` 가 흐릿하게 나타납니다.

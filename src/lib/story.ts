@@ -182,7 +182,12 @@ function normScene(s: Raw, i: number, meta: Meta, ctx: { envelope: EnvelopeParts
     aspect: parseAspect(s.aspect),
     layers,
     panels,
-    captions: normCaptions(s.text),
+    captions: [
+      ...normCaptions(s.text),
+      // 짧은 표기: "note" = 상황설명, "line" = 대사
+      ...normCaptions(s.note).map((c) => ({ ...c, style: 'note' })),
+      ...normCaptions(s.line).map((c) => ({ ...c, style: 'line' })),
+    ],
     sound: normSound(s.sound),
     advance: normAdvance(s.advance, type),
     maxStep: 0,

@@ -27,18 +27,18 @@
     "title": "민호의 하루",
     "doneText": "민호의 하루 끝 · 다른 쪽 이야기도 넘겨보세요",
     "scenes": [
-      "assets/art/cat-01.png",
-      "assets/art/cat-02.png",
-      "assets/art/cat-03.png",
-      "assets/art/cat-04.png",
-      "assets/art/cat-05.png",
-      "assets/art/cat-06.png",
-      "assets/art/cat-07.png",
-      "assets/art/cat-08.png",
-      "assets/art/cat-09.png",
-      "assets/art/cat-10.png",
-      "assets/art/cat-11.png",
-      "assets/art/cat-12.png"
+      { "image": "assets/art/cat-01.png", "note": "민호" },
+      { "image": "assets/art/cat-02.png", "note": "푸데푸데" },
+      { "image": "assets/art/cat-03.png", "line": "음.." },
+      { "image": "assets/art/cat-04.png", "note": "푸데푸데" },
+      { "image": "assets/art/cat-05.png", "line": "배가 고픈데.." },
+      { "image": "assets/art/cat-06.png", "line": "음" },
+      { "image": "assets/art/cat-07.png", "line": "샌디치 마싯엉" },
+      { "image": "assets/art/cat-08.png", "line": "다시 누엉" },
+      { "image": "assets/art/cat-09.png", "line": "회사 주거" },
+      { "image": "assets/art/cat-10.png", "note": "냥냥펀치 연습" },
+      { "image": "assets/art/cat-11.png", "note": "단장 중" },
+      { "image": "assets/art/cat-12.png", "note": "푸데푸데" }
     ]
   },
 
@@ -46,14 +46,14 @@
     "title": "나의 하루",
     "doneText": "나의 하루 끝 · 다른 쪽 이야기도 넘겨보세요",
     "scenes": [
-      "assets/art/dog-01.png",
-      "assets/art/dog-02.png",
-      "assets/art/dog-03.png",
-      "assets/art/dog-04.png",
-      "assets/art/dog-05.png",
-      "assets/art/dog-06.png",
-      "assets/art/dog-07.png",
-      "assets/art/dog-08.png"
+      { "image": "assets/art/dog-01.png", "note": "다원" },
+      { "image": "assets/art/dog-02.png", "note": "커어" },
+      { "image": "assets/art/dog-03.png", "line": "오.. 오징어덮빱..!" },
+      { "image": "assets/art/dog-04.png", "line": "헤헤 잘자쪄?" },
+      { "image": "assets/art/dog-05.png", "line": "놀아!" },
+      { "image": "assets/art/dog-06.png", "line": "산책갈랭?" },
+      { "image": "assets/art/dog-07.png", "line": "내가조아? 나도조아!" },
+      { "image": "assets/art/dog-08.png", "note": "기절" }
     ]
   },
 

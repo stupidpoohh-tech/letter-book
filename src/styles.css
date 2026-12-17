@@ -11,6 +11,9 @@
   --paper: #ffffff;
   --font-serif: 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', Georgia, serif;
   --font-hand: 'Nanum Pen Script', 'Gowun Batang', cursive;
+  /* 대사·상황설명 서체 — 바꿀 때는 이 두 줄만 고치면 됩니다 */
+  --font-line: 'Nanum Pen Script', 'Gowun Batang', cursive;
+  --font-note: 'Gowun Batang', 'Nanum Myeongjo', serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -217,6 +220,23 @@ button {
   font-size: 13px;
   color: var(--ink-soft);
   letter-spacing: 0.02em;
+}
+
+/* 대사: 손글씨, 크게 */
+.caption-line {
+  font-family: var(--font-line);
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+/* 상황설명: 작은 명조, 흐리게 */
+.caption-note {
+  font-family: var(--font-note);
+  font-size: clamp(12.5px, 3.4vw, 15px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
 }
 
 .caption-hint {
@@ -548,7 +568,7 @@ button {
 }
 
 .region .scene-body {
-  padding: calc(var(--pad) + 22px) calc(var(--pad) + var(--safe-r)) calc(var(--pad) + 14px) calc(var(--pad) + var(--safe-l));
+  padding: calc(var(--pad) + 22px) calc(var(--pad) + var(--safe-r)) calc(var(--pad) + 30px) calc(var(--pad) + var(--safe-l));
 }
 
 .split.is-column .region-cat .scene-body {
@@ -556,7 +576,7 @@ button {
 }
 
 .split.is-column .region-dog .scene-body {
-  padding-bottom: calc(var(--pad) + var(--safe-b) + 14px);
+  padding-bottom: calc(var(--pad) + var(--safe-b) + 30px);
 }
 
 .region-label {
