@@ -85,4 +85,18 @@ wav('letter-slide.wav', rustle(0.6, {
   wav('bgm.wav', Array.from(out))
 }
 
+// 합류 순간의 작은 차임
+{
+  const n = Math.floor(2.2 * SR)
+  const out = new Float32Array(n)
+  ;[659.25, 783.99, 987.77, 1318.5].forEach((f, k) => {
+    const st = Math.floor(k * 0.18 * SR)
+    for (let i = 0; st + i < n; i++) {
+      const t = i / SR
+      out[st + i] += Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 2.4) * 0.12
+    }
+  })
+  wav('merge.wav', Array.from(out))
+}
+
 console.log('임시 효과음 생성 → public/assets/sound/')

@@ -1,13 +1,14 @@
 /* ------------------------------------------------------------
-   letter-book — 흰 종이 위의 흑백 손그림을 위한 최소한의 스타일
+   letter-book — 따뜻한 아이보리 종이 위의 흑백 손그림을 위한 최소한의 스타일
+   (박스·그림자·둥근 카드·그라데이션 없이, 그림이 주인공이 되도록)
    ------------------------------------------------------------ */
 
 :root {
-  --page-bg: #ffffff;
+  --page-bg: #fbf8f1;
   --ink: #1d1b19;
   --ink-soft: rgba(29, 27, 25, 0.55);
   --rule: rgba(29, 27, 25, 0.1);
-  --paper: #fffdf9;
+  --paper: #fffdf8;
   --font-serif: 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', Georgia, serif;
   --font-hand: 'Nanum Pen Script', 'Gowun Batang', cursive;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -99,10 +100,6 @@ button {
   will-change: transform, opacity;
 }
 
-.scene-pageTurn {
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02);
-}
-
 .scene-body {
   --pad: 20px;
   position: absolute;
@@ -150,9 +147,18 @@ button {
   transition: opacity 0.5s ease;
 }
 
-.layer-img-swap {
+.layer-img-swap,
+.layer-frame {
   position: absolute;
   inset: 0;
+}
+
+.layer-frame:first-child {
+  position: relative;
+}
+
+.type-rest {
+  visibility: hidden;
 }
 
 .layer-text {
@@ -269,7 +275,6 @@ button {
   height: 2px;
   transform: translateX(-50%);
   background: rgba(29, 27, 25, 0.08);
-  border-radius: 2px;
   overflow: hidden;
   pointer-events: none;
   z-index: 20;
@@ -333,6 +338,11 @@ button {
   cursor: pointer;
 }
 
+.envelope-wiggle {
+  width: 100%;
+  height: 100%;
+}
+
 .envelope-inner {
   position: relative;
   width: 100%;
@@ -360,7 +370,7 @@ button {
   top: 7%;
   height: 86%;
   background: var(--paper);
-  border: 1px solid rgba(29, 27, 25, 0.14);
+  border: 1px solid rgba(29, 27, 25, 0.3);
   overflow: hidden;
 }
 
@@ -381,17 +391,13 @@ button {
 .letter-sheet,
 .letter-sheet-measure {
   background: var(--paper);
-  border: 1px solid rgba(29, 27, 25, 0.1);
-  border-radius: 2px;
+  border: 1px solid rgba(29, 27, 25, 0.35);
 }
 
 .letter-sheet {
   position: absolute;
   z-index: 10;
   overflow: hidden;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 14px 40px -12px rgba(0, 0, 0, 0.12);
 }
 
 .letter-scroll {
@@ -467,10 +473,8 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  height: 10px;
-  margin-top: -1px;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0) 100%);
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  height: 0;
+  border-top: 1px dashed rgba(29, 27, 25, 0.28);
 }
 
 .letter-next {
@@ -492,4 +496,177 @@ button {
   .letter-sheet {
     cursor: auto;
   }
+}
+
+/* ---------- 장면 아래 안내 ---------- */
+
+.scene-foot {
+  flex: none;
+  min-height: 30px;
+  margin-top: clamp(8px, 2vh, 18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-foot .scene-hint {
+  position: static;
+}
+
+/* ---------- Phase 1: 두 영역 ---------- */
+
+.main,
+.split {
+  position: absolute;
+  inset: 0;
+}
+
+.split {
+  display: flex;
+  z-index: 5;
+}
+
+.split.is-row {
+  flex-direction: row;
+}
+
+.split.is-column {
+  flex-direction: column;
+}
+
+.split.is-merging {
+  pointer-events: none;
+}
+
+.region {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.region .scene-body {
+  padding: calc(var(--pad) + 22px) calc(var(--pad) + var(--safe-r)) calc(var(--pad) + 14px) calc(var(--pad) + var(--safe-l));
+}
+
+.split.is-column .region-cat .scene-body {
+  padding-top: calc(var(--pad) + var(--safe-t) + 22px);
+}
+
+.split.is-column .region-dog .scene-body {
+  padding-bottom: calc(var(--pad) + var(--safe-b) + 14px);
+}
+
+.region-label {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.split.is-column .region-cat .region-label {
+  top: calc(var(--safe-t) + 10px);
+}
+
+.region-progress.progress {
+  position: absolute;
+  bottom: 9px;
+  width: 44px;
+  z-index: 3;
+}
+
+.split.is-column .region-dog .region-progress.progress {
+  bottom: calc(var(--safe-b) + 9px);
+}
+
+.region-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.split.is-column .region-dog .region-hint {
+  bottom: calc(var(--safe-b) + 18px);
+}
+
+.divider {
+  position: relative;
+  flex: none;
+  z-index: 4;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.split.is-row .divider {
+  width: 0;
+}
+
+.split.is-column .divider {
+  height: 0;
+}
+
+.divider-line {
+  position: absolute;
+  opacity: 0.55;
+  overflow: visible;
+}
+
+.split.is-row .divider-line {
+  top: 4%;
+  bottom: 4%;
+  left: -1px;
+  width: 3px;
+  height: 92%;
+}
+
+.split.is-column .divider-line {
+  left: 4%;
+  right: 4%;
+  top: -1px;
+  height: 3px;
+  width: 92%;
+}
+
+/* ---------- 편지: 그림 속 봉투가 가운데로 ---------- */
+
+.letter-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.letter-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--safe-b) + 40px);
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.letter-restart {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 22px);
+  transform: translateX(-50%);
+  z-index: 11;
 }
