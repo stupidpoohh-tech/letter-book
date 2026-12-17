@@ -505,8 +505,13 @@ button {
   line-height: 1;
   color: var(--ink);
   opacity: 0.35;
-  pointer-events: none;
   z-index: 11;
+  background: none;
+  border: 0;
+  padding: 10px 12px;
+  margin: -10px -12px;
+  cursor: pointer;
+  font-family: var(--font-serif);
 }
 
 @media (hover: hover) {
@@ -568,7 +573,7 @@ button {
 }
 
 .region .scene-body {
-  padding: calc(var(--pad) + 22px) calc(var(--pad) + var(--safe-r)) calc(var(--pad) + 30px) calc(var(--pad) + var(--safe-l));
+  padding: calc(var(--pad) + 22px) calc(var(--pad) + var(--safe-r)) calc(var(--pad) + 14px) calc(var(--pad) + var(--safe-l));
 }
 
 .split.is-column .region-cat .scene-body {
@@ -576,7 +581,7 @@ button {
 }
 
 .split.is-column .region-dog .scene-body {
-  padding-bottom: calc(var(--pad) + var(--safe-b) + 30px);
+  padding-bottom: calc(var(--pad) + var(--safe-b) + 14px);
 }
 
 .region-label {
@@ -689,4 +694,58 @@ button {
   bottom: calc(var(--safe-b) + 22px);
   transform: translateX(-50%);
   z-index: 11;
+}
+
+/* ---------- 엔딩 하트 아웃트로 ---------- */
+
+.outro {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.outro-heart {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.outro-heart svg,
+.outro-big svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.outro-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vh, 36px);
+  pointer-events: none;
+}
+
+.outro-big {
+  width: clamp(120px, 34vmin, 260px);
+}
+
+.outro-message {
+  margin: 0;
+  font-family: var(--font-line);
+  font-size: clamp(24px, 6vw, 36px);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.outro-restart {
+  pointer-events: auto;
+}
+
+.outro-restart {
+  text-shadow: 0 0 3px var(--page-bg), 0 0 8px var(--page-bg);
 }

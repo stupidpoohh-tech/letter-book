@@ -271,9 +271,9 @@ export function LetterScene({ scene, meta, phase, onPhase, reduced, introScene, 
 
       {phase === 'reading' &&
         (scene.advance.type !== 'none' ? (
-          <motion.div className="letter-next" initial={{ opacity: 0 }} animate={{ opacity: 0.35 }} transition={{ delay: 1.2, duration: 1 }} aria-hidden>
+          <motion.button type="button" className="letter-next" data-action="next" aria-label="다음" initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ delay: 1.2, duration: 1 }}>
             ›
-          </motion.div>
+          </motion.button>
         ) : (
           scene.restart && (
             <motion.button

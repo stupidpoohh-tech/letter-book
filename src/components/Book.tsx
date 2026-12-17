@@ -9,6 +9,7 @@ import { Split } from './Split.tsx'
 import { Stage } from './Stage.tsx'
 import { Scene, type HotspotState } from './Scene.tsx'
 import { LetterScene } from './LetterScene.tsx'
+import { HeartOutro } from './HeartOutro.tsx'
 import { MuteButton, Progress } from './Chrome.tsx'
 
 // 전체 진행 단계. 고양이/개 각각의 진행 상태(catPlayer, dogPlayer)와는 따로 관리합니다.
@@ -160,6 +161,7 @@ export function Book({ story }: { story: Story }) {
   const onAction = (action: string, arg?: string) => {
     if (action === 'mute') sound.toggle()
     else if (action === 'restart') restart()
+    else if (action === 'next') mainNext()
     else if (action === 'hotspot' && arg) activateHotspot(arg)
   }
 
@@ -234,7 +236,9 @@ export function Book({ story }: { story: Story }) {
               reduced={reduced}
               firstFade={!merging}
               render={(sc) =>
-                sc.type === 'letter' ? (
+                sc.type === 'outro' ? (
+                  <HeartOutro scene={sc} reduced={reduced} />
+                ) : sc.type === 'letter' ? (
                   <LetterScene
                     scene={sc}
                     meta={meta}
@@ -264,7 +268,7 @@ export function Book({ story }: { story: Story }) {
                 )
               }
             />
-            {meta.progress && scene && scene.type !== 'merge' && <Progress index={mainPlayer.view.index} total={main.length} />}
+            {meta.progress && scene && scene.type !== 'merge' && scene.type !== 'outro' && <Progress index={mainPlayer.view.index} total={main.length} />}
           </div>
         )}
 

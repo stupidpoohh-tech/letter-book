@@ -18,7 +18,9 @@ export const DEFAULT_META: Meta = {
   splitPadding: 14,
   maxFrameWidth: 1100,
   progress: true,
-  startHint: '눌러서 넘겨보세요',
+  startHint: '',
+  fullShotFill: 0.74,
+  closeShotPadding: 12,
   restartLabel: '처음부터 다시 읽기',
 }
 
@@ -81,10 +83,11 @@ function normCaptions(t: Raw): Caption[] {
   if (t == null) return []
   const list: Raw[] = Array.isArray(t) ? t : [t]
   return list
-    .map((c) => (typeof c === 'string' ? { content: c } : c))
+    .map((c) => (typeof c === 'string' ? { content: c } : c && c.content == null && c.text != null ? { ...c, content: c.text } : c))
     .filter((c) => c && c.content != null)
     .map((c) => ({
-      position: 'below',
+      // x / y 를 적으면 그림 위 그 자리에 놓입니다 (% 단위, 그림 기준)
+      position: c.x != null || c.y != null ? 'over' : 'below',
       style: 'caption',
       step: 0,
       ...c,
@@ -193,6 +196,9 @@ function normScene(s: Raw, i: number, meta: Meta, ctx: { envelope: EnvelopeParts
     maxStep: 0,
     lock: s.lock ?? 0,
   }
+  // shot: "full"(전신, 작게) | "close"(클로즈업, 화면에 차게)
+  if (scene.fill == null) scene.fill = s.shot === 'full' ? meta.fullShotFill : 1
+  if (s.shot === 'close' && s.padding == null) scene.padding = meta.closeShotPadding
   scene.maxStep = computeMaxStep(scene)
   return scene
 }
@@ -254,10 +260,10 @@ function normMerge(m: Raw, meta: Meta): Scene {
     })
   })
   const heartsEnd = heartStart + Math.max(0, (hearts.items || []).length - 1) * interval + 600
-  const text = normCaptions(m.text).map((c) => ({
-    ...c,
-    animation: c.animation.map((a) => ({ ...a, delay: (a.delay ?? 0) + heartsEnd })),
-  }))
+  // 처음부터 보이는 글(step 0)만 합류 연출이 끝난 뒤로 미룹니다. 탭해서 나오는 글은 그대로.
+  const text = normCaptions(m.text).map((c) =>
+    (c.step ?? 0) > 0 ? c : { ...c, animation: c.animation.map((a) => ({ ...a, delay: (a.delay ?? 0) + heartsEnd })) },
+  )
   const scene = normScene(
     {
       ...m,
@@ -273,6 +279,7 @@ function normMerge(m: Raw, meta: Meta): Scene {
     { envelope: null, prefix: 'merge' },
   )
   scene.captions = text
+  scene.maxStep = computeMaxStep(scene)
   scene.merge = { hold, dividerFade, fadeOut }
   scene.lock = m.lock ?? heartsEnd + 400
   return scene
@@ -354,12 +361,27 @@ export function normalizeStory(raw: Raw): Story {
     )
     letter.envelope = envelope
     letter.letter = l.letter || {}
-    letter.restart = l.restart === undefined ? meta.restartLabel : l.restart
-    letter.advance = l.advance ? letter.advance : { type: 'none' }
+    const hasEnding = !!(raw.ending && ((raw.ending.scenes || []).length || raw.ending.outro))
+    letter.restart = hasEnding ? null : l.restart === undefined ? meta.restartLabel : l.restart
+    letter.advance = l.advance ? letter.advance : { type: hasEnding ? 'tap' : 'none' }
     letter.intro = useIntro
       ? { sceneId: writing!.id, layerId: introRaw.layer || envLayer!.id, duration: introRaw.duration ?? 1400 }
       : null
     main.push(letter)
+  }
+
+  // 편지를 다 읽은 뒤의 엔딩 장면들과 하트 아웃트로
+  if (raw.ending) {
+    const e = raw.ending
+    ;(e.scenes || []).forEach((s: Raw, i: number) => main.push(normScene(s, i, meta, { envelope, prefix: 'ending' })))
+    if (e.outro !== false) {
+      const o = e.outro || {}
+      const outro = normScene({ id: 'outro', transition: { type: 'fade', duration: 1200 }, ...o, type: 'outro' }, 0, meta, { envelope, prefix: 'outro' })
+      outro.advance = { type: 'none' }
+      outro.outro = { hearts: o.hearts ?? 16, text: o.message ?? null, bigHeartDelay: o.bigHeartDelay ?? 1800 }
+      outro.restart = o.restart === undefined ? meta.restartLabel : o.restart
+      main.push(outro)
+    }
   }
 
   return { meta, sounds, cat, dog, main, allScenes: [...cat.scenes, ...dog.scenes, ...main] }

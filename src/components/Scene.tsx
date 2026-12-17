@@ -27,7 +27,8 @@ export function Scene({ scene, step, padding, maxFrameWidth, reduced, hotspot, i
   const areaRef = useRef<HTMLDivElement>(null)
   const area = useSize(areaRef)
   const layout = useMemo(() => computeLayout(scene), [scene])
-  const frame = fitRect(layout.aspect, area.w, area.h, maxFrameWidth)
+  const fill = scene.fill ?? 1
+  const frame = fitRect(layout.aspect, area.w * fill, area.h * fill, maxFrameWidth)
 
   // position: "over" 인 글은 프레임 안 텍스트 레이어로 취급합니다.
   const overTexts: LayoutItem[] = scene.captions
@@ -38,10 +39,10 @@ export function Scene({ scene, step, padding, maxFrameWidth, reduced, hotspot, i
       text: c.content,
       x: c.x ?? 8,
       y: c.y ?? 8,
-      width: c.width ?? 84,
+      width: c.width ?? 60,
       size: c.size,
       align: c.align,
-      font: c.font,
+      font: c.style === 'line' || c.style === 'note' ? c.style : c.font,
       color: c.color,
       step: c.step,
       hideAt: c.hideAt,

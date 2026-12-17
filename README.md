@@ -154,6 +154,8 @@ scripts/                  ← 임시 그림·소리 생성 스크립트
 
 ## 6. Phase 2 — mergeScene (합류)
 
+> 현재는 `cat` / `dog` / `hearts` 없이 `image`(together-1) 한 장만 씁니다. 두 화면이 사라진 뒤 그 그림이 나타나고, 글 `모징` → 탭 → `🩶` 순서입니다. 아래 항목은 고양이·개가 양쪽에서 다가오는 연출을 쓸 때의 설정입니다.
+
 ```json
 "mergeScene": {
   "id": "meet",
@@ -308,6 +310,28 @@ scripts/                  ← 임시 그림·소리 생성 스크립트
 
 ---
 
+## 8-1. 그림 크기와 글 위치
+
+```json
+{ "image": "assets/art/cat-09.png", "shot": "close", "line": { "text": "회사 주거", "x": 33, "y": 1, "width": 34 } }
+```
+
+- `"shot": "full"` 전신 그림: 화면의 약 74% 크기로 여백을 두고 놓입니다 (`meta.fullShotFill`).
+- `"shot": "close"` 클로즈업: 여백을 줄여 화면을 꽉 채웁니다 (`meta.closeShotPadding`).
+- 직접 정하려면 `"fill": 0.6` 처럼 0~1 값을 적습니다.
+- 글에 `x`, `y`, `width` 를 적으면 그림 위 그 자리에 놓입니다. 단위는 그림 너비·높이 기준 %이고, 음수를 쓰면 그림 바깥(위·왼쪽)에 놓입니다. `align` 은 `left` / `center` / `right`.
+- 대사·상황설명은 바탕색 테두리가 살짝 번지게 그려져, 그림 선 위에 겹쳐도 읽힙니다.
+- 줄을 직접 나누려면 글 안에 `\n` 을 넣습니다.
+
+### 프레임 애니메이션 (냥냥펀치)
+
+```json
+{ "id": "cat-punch", "image": "assets/art/cat-10a.png", "shot": "full",
+  "layers": [{ "id": "punch", "frames": ["…10a.png", "…10a.png", "…10b.png", "…10a.png", "…10b.png", "…10a.png"], "fps": 7, "x": 0, "y": 0, "width": 100 }] }
+```
+
+같은 크기의 그림 여러 장을 `frames` 순서대로 번갈아 보여줍니다. 같은 그림을 여러 번 적어 박자를 만들 수 있습니다 (위 예: 잠깐 멈췄다가 두 번 펀치).
+
 ## 9. 애니메이션 설정
 
 `animation` 은 문자열, 객체, 또는 배열입니다. 배열이면 "등장 효과 1개 + 계속되는 움직임 여러 개"가 함께 적용됩니다. 시간 단위는 모두 **ms** 입니다.
@@ -407,6 +431,22 @@ scripts/                  ← 임시 그림·소리 생성 스크립트
 **편지 내용**: 손편지를 스캔했다면 `"image": "assets/art/letter.png"` (텍스트보다 우선, 길면 스크롤). 텍스트라면 `font`(`hand`·`serif`), `fontSize`, `paper`(편지지 색), `lined`(줄 무늬), `maxWidth` 를 조절합니다. 예시 이미지: `assets/placeholder/letter-handwritten.svg`.
 
 ---
+
+## 11-1. ending — 편지 다음 엔딩과 하트 아웃트로
+
+```json
+"ending": {
+  "scenes": [
+    { "id": "ending-1", "image": "assets/art/ending-1.png", "shot": "full" },
+    { "id": "ending-2", "image": "assets/art/ending-2.png", "shot": "full" }
+  ],
+  "outro": { "hearts": 16, "message": null, "bigHeartDelay": 1800 }
+}
+```
+
+- `ending` 이 있으면 편지를 다 읽은 뒤 편지 바깥을 누르거나 오른쪽 아래 `›` 를 누르면 엔딩으로 넘어갑니다. 편지지 위를 누르는 것은 무시됩니다(스크롤용).
+- 아웃트로: 손그림 하트들이 아래에서 떠오르고, 가운데 큰 하트가 한 획으로 그려진 뒤 회색으로 채워지며 "처음부터 다시 읽기" 가 나타납니다.
+- `hearts` 떠오르는 하트 수, `message` 큰 하트 아래 글(없으면 `null`), `bigHeartDelay` 큰 하트가 그려지기 시작하는 시각(ms).
 
 ## 12. 사운드
 

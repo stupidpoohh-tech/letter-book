@@ -55,7 +55,7 @@ function Region({ track, player, meta, reduced, otherDone, locked, onTouch }: Re
       />
       <p className="region-label">{track.title}</p>
       <Progress index={view.index} total={player.total} className="region-progress" />
-      {view.index === 0 && view.step === 0 && !touched && (
+      {meta.startHint && view.index === 0 && view.step === 0 && !touched && (
         <motion.p className="region-hint" initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ delay: 1.2, duration: 1.2 }}>
           {meta.startHint}
         </motion.p>

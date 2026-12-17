@@ -130,7 +130,13 @@ export interface MergeTiming {
   fadeOut: number
 }
 
-export type SceneType = 'illustration' | 'animated' | 'interactive' | 'merge' | 'writing' | 'letter' | 'ending'
+export type SceneType = 'illustration' | 'animated' | 'interactive' | 'merge' | 'writing' | 'letter' | 'ending' | 'outro'
+
+export interface OutroConfig {
+  hearts: number
+  text?: string | null
+  bigHeartDelay: number
+}
 
 export interface Scene {
   id: string
@@ -153,6 +159,8 @@ export interface Scene {
   letter?: LetterConfig | null
   intro?: LetterIntro | null
   restart?: string | null
+  fill?: number // 화면에서 그림이 차지하는 비율(0~1). 전신샷은 작게, 클로즈업은 1
+  outro?: OutroConfig | null
   hint?: string
   alt?: string
 }
@@ -176,6 +184,8 @@ export interface Meta {
   maxFrameWidth: number
   progress: boolean
   startHint: string
+  fullShotFill: number
+  closeShotPadding: number
   restartLabel: string
 }
 

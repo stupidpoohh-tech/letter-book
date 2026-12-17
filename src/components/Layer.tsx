@@ -15,6 +15,21 @@ const TAP_EFFECTS: Record<string, TargetAndTransition> = {
 const HINT: TargetAndTransition = { rotate: [0, -1.5, 1.5, 0], transition: { duration: 0.7, ease: 'easeInOut' } }
 
 export function textStyle(item: { size?: number; align?: string; color?: string; font?: string }, fw: number): CSSProperties {
+  // 대사(line)·상황설명(note): 그림 크기에 비례하되 너무 작거나 크지 않게
+  if (item.font === 'line' || item.font === 'note') {
+    const line = item.font === 'line'
+    const px = (fw * (item.size ?? (line ? 6.2 : 3.8))) / 100
+    return {
+      fontSize: `${Math.min(line ? 34 : 17, Math.max(line ? 19 : 12.5, px))}px`,
+      lineHeight: line ? 1.3 : 1.6,
+      letterSpacing: line ? 0 : '0.04em',
+      textAlign: (item.align as CSSProperties['textAlign']) || 'center',
+      color: item.color || (line ? undefined : 'var(--ink-soft)'),
+      fontFamily: line ? 'var(--font-line)' : 'var(--font-note)',
+      // 그림 선 위에 겹쳐도 읽히도록 바탕색으로 살짝 번지는 테두리
+      textShadow: '0 0 2px var(--page-bg), 0 0 5px var(--page-bg), 0 0 9px var(--page-bg)',
+    }
+  }
   const size = item.size ?? 4
   return {
     fontSize: `${Math.max(11, (fw * size) / 100)}px`,
@@ -34,8 +49,9 @@ function Frames({ frames, fps = 6, loop = true, playing, reduced }: { frames: st
   }, [playing, reduced, frames.length, fps, loop])
   return (
     <>
-      {frames.map((src, k) => (
-        <img key={src} src={src} alt="" draggable={false} className="layer-img layer-frame" style={{ visibility: k === i ? 'visible' : 'hidden' }} />
+      {/* 같은 그림이 순서에 여러 번 나와도(예: A A B A B) 한 장만 그리고 보이기만 바꿉니다 */}
+      {[...new Set(frames)].map((src) => (
+        <img key={src} src={src} alt="" draggable={false} className="layer-img layer-frame" style={{ visibility: frames[i] === src ? 'visible' : 'hidden' }} />
       ))}
     </>
   )
