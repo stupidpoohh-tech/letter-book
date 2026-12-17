@@ -27,11 +27,18 @@
     "title": "민호의 하루",
     "doneText": "민호의 하루 끝 · 다른 쪽 이야기도 넘겨보세요",
     "scenes": [
-      { "id": "cat-1", "image": "assets/placeholder/cat-01.svg" },
-      { "id": "cat-2", "image": "assets/placeholder/cat-02.svg", "transition": "slide" },
-      { "id": "cat-3", "image": "assets/placeholder/cat-03.svg" },
-      { "id": "cat-4", "image": "assets/placeholder/cat-04.svg", "animation": { "type": "zoom", "to": 1.08, "duration": 7000 } },
-      { "id": "cat-5", "image": "assets/placeholder/cat-05.svg" }
+      "assets/art/cat-01.png",
+      "assets/art/cat-02.png",
+      "assets/art/cat-03.png",
+      "assets/art/cat-04.png",
+      "assets/art/cat-05.png",
+      "assets/art/cat-06.png",
+      "assets/art/cat-07.png",
+      "assets/art/cat-08.png",
+      "assets/art/cat-09.png",
+      "assets/art/cat-10.png",
+      "assets/art/cat-11.png",
+      "assets/art/cat-12.png"
     ]
   },
 
@@ -39,13 +46,14 @@
     "title": "나의 하루",
     "doneText": "나의 하루 끝 · 다른 쪽 이야기도 넘겨보세요",
     "scenes": [
-      "assets/placeholder/dog-01.svg",
-      { "image": "assets/placeholder/dog-02.svg", "transition": "slide" },
-      "assets/placeholder/dog-03.svg",
-      { "image": "assets/placeholder/dog-04.svg", "transition": { "type": "pageTurn", "duration": 800 } },
-      "assets/placeholder/dog-05.svg",
-      "assets/placeholder/dog-06.svg",
-      "assets/placeholder/dog-07.svg"
+      "assets/art/dog-01.png",
+      "assets/art/dog-02.png",
+      "assets/art/dog-03.png",
+      "assets/art/dog-04.png",
+      "assets/art/dog-05.png",
+      "assets/art/dog-06.png",
+      "assets/art/dog-07.png",
+      "assets/art/dog-08.png"
     ]
   },
 
